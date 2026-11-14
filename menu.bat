@@ -21,11 +21,14 @@ if not "%~1"=="" (
 :: MAIN MENU
 :: ============================================================================
 :MENU
+echo.
 echo =====================================
 echo        TJC Bayan Baru Script
 echo =====================================
 echo.
 echo * * * * * FOR STARTUP USE * * * * * *
+echo *                                   *
+echo * 0. Run "1~8"                      *
 echo * 1. Check Wifi connection          *
 echo * 2. Update OneDrive                *
 echo * 3. Open Excel                     *
@@ -34,6 +37,7 @@ echo * 5. Open Chrome                    *
 echo * 6. Open OBS                       *
 echo * 7. Start YouTube Live Check Script*
 echo * 8. Start Copilot                  *
+echo *                                   *
 echo * * * * * FOR STARTUP USE * * * * * *
 echo.
 echo 9. Restart Excel and PowerPoint
@@ -47,6 +51,10 @@ set "choice="
 set /P "choice=Choice: "
 
 :ProcessChoice
+if /I "!choice!"=="0" (
+    call "C:\Users\tjcbb\Documents\script\service_startup_script.bat"
+)
+
 if /I "!choice!"=="1" (
     echo Checking if Wi-Fi is connected...
 
@@ -59,12 +67,6 @@ if /I "!choice!"=="1" (
     )
 
     echo Wi-Fi is connected.
-
-    if defined CalledFromScript (
-        timeout /t 3 /nobreak >nul
-        exit /b 0
-    )
-    goto MENU
 )
 
 if /I "!choice!"=="2" (
