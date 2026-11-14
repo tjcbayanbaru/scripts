@@ -1,0 +1,6 @@
+log/
+temp/
+venv/
+live_check_script_key.json
+youtube_scheduler_key.json
+youtube_scheduler_token.pickle
