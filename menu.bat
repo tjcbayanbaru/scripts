@@ -26,24 +26,24 @@ echo =====================================
 echo        TJC Bayan Baru Script
 echo =====================================
 echo.
-echo * * * * * FOR STARTUP USE * * * * * *
-echo *                                   *
-echo * 0. Run "1~8"                      *
-echo * 1. Check Wifi connection          *
-echo * 2. Update OneDrive                *
-echo * 3. Open Excel                     *
-echo * 4. Open PowerPoint                *
-echo * 5. Open Chrome                    *
-echo * 6. Open OBS                       *
-echo * 7. Start YouTube Live Check Script*
-echo * 8. Start Copilot                  *
-echo *                                   *
-echo * * * * * FOR STARTUP USE * * * * * *
+echo * * * * * FOR STARTUP USE * * * * * * *
+echo *                                     *
+echo * 0. Run "1~8"                        *
+echo * 1. Check Wifi connection            *
+echo * 2. Update OneDrive                  *
+echo * 3. Open Excel                       *
+echo * 4. Open PowerPoint                  *
+echo * 5. Open Chrome                      *
+echo * 6. Open OBS                         *
+echo * 7. Start YouTube Live Check Script  *
+echo * 8. Start Copilot                    *
+echo *                                     *
+echo * * * * * FOR STARTUP USE * * * * * * *
 echo.
 echo 9. Restart Excel and PowerPoint
-echo 10. Schedule YouTube live stream for CURRENT month
+echo 10. Private All Past Live Videos
 echo 11. Schedule YouTube live stream for NEXT month
-echo 12. Private All Past Live Videos
+echo 12. Schedule YouTube live stream for CURRENT month
 echo 99. Exit
 echo.
 
@@ -196,23 +196,22 @@ if /I "!choice!"=="9" (
 )
 
 if /I "!choice!"=="10" (
-    python youtube_scheduler.py
+    python youtube_scheduler.py private
 )
 
 if /I "!choice!"=="11" (
-    python youtube_scheduler.py private
+    python youtube_scheduler.py next
 )
 
 if /I "!choice!"=="12" (
-    python youtube_scheduler.py private
+    python youtube_scheduler.py
 )
 
 if /I "!choice!"=="99" (
-    exit /b
+    goto :eof
 )
 
 if defined CalledFromScript (
-    timeout /t 3 /nobreak >nul
     exit /b 0
 )
 goto MENU
