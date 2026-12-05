@@ -186,6 +186,7 @@ if __name__ == "__main__":
     tz = pytz.timezone("Asia/Kuala_Lumpur")
     now = datetime.datetime.now(tz)
 
+    # Default to scheduling for current month
     target_year = now.year
     target_month = now.month
 
@@ -195,7 +196,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         arg = sys.argv[1].lower()
         # If user types "next", bump to next month
-        if arg == "next":
+        if arg == "current":
+            # Do nothing, it is already default to current month
+            pass
+        elif arg == "next":
             if target_month == 12:
                 target_month = 1
                 target_year += 1

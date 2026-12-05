@@ -26,25 +26,23 @@ echo =====================================
 echo        TJC Bayan Baru Script
 echo =====================================
 echo.
-echo * * * * * FOR STARTUP USE * * * * * * *
-echo *                                     *
-echo * 0. Run "1~8"                        *
-echo * 1. Check Wifi connection            *
-echo * 2. Update OneDrive                  *
-echo * 3. Open Excel                       *
-echo * 4. Open PowerPoint                  *
-echo * 5. Open Chrome                      *
-echo * 6. Open OBS                         *
-echo * 7. Start YouTube Live Check Script  *
-echo * 8. Start Copilot                    *
-echo *                                     *
-echo * * * * * FOR STARTUP USE * * * * * * *
+echo No.0 ~ No.99 for Startup Use
+echo 0. Run "1~8"
+echo 1. Check Wifi connection
+echo 2. Update OneDrive
+echo 3. Open Excel
+echo 4. Open PowerPoint
+echo 5. Open Chrome
+echo 6. Open OBS
+echo 7. Start YouTube Live Check Script
+echo 8. Start Copilot
 echo.
-echo 9. Restart Excel and PowerPoint
-echo 10. Private All Past Live Videos
-echo 11. Schedule YouTube live stream for NEXT month
-echo 12. Schedule YouTube live stream for CURRENT month
-echo 99. Exit
+echo No.100 ~ No.199 for common use
+echo 100. Restart Excel and PowerPoint
+echo 101. Schedule YouTube live stream for CURRENT month
+echo 102. Schedule YouTube live stream for NEXT month
+echo 103. Private All Past Live Videos
+echo 999. Exit
 echo.
 
 set "choice="
@@ -146,7 +144,7 @@ if /I "!choice!"=="8" (
     )
 )
 
-if /I "!choice!"=="9" (
+if /I "!choice!"=="100" (
     echo.
     echo ARE YOU SURE?
     echo This will close Excel and PowerPoint.
@@ -195,19 +193,19 @@ if /I "!choice!"=="9" (
     echo Restart complete.
 )
 
-if /I "!choice!"=="10" (
-    python youtube_scheduler.py private
+if /I "!choice!"=="101" (
+    python youtube_scheduler.py current
 )
 
-if /I "!choice!"=="11" (
+if /I "!choice!"=="102" (
     python youtube_scheduler.py next
 )
 
-if /I "!choice!"=="12" (
-    python youtube_scheduler.py
+if /I "!choice!"=="103" (
+    python youtube_scheduler.py private
 )
 
-if /I "!choice!"=="99" (
+if /I "!choice!"=="999" (
     goto :eof
 )
 
